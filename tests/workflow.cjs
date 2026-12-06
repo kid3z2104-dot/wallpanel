@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const nodes={},events={};let focused=null,clicked=null,rendered=0;
+const el=id=>nodes[id]??={id,hidden:id==='productionWorkspace',open:true,attrs:{},setAttribute(k,v){this.attrs[k]=v},focus(){focused=id},click(){clicked=id},addEventListener(name,fn){(events[id+':'+name]??=[]).push(fn)}};
+const document={getElementById:el,addEventListener(name,fn){(events[name]??=[]).push(fn)}};
+const media={matches:true,addEventListener(name,fn){this.change=fn}};
+const ctx={document,current:{p:{total:400,height:240,panels:Array(5)}},fmt:String,busy:false,designState:{source:'template'},designRender(){rendered++},localStorage:{getItem(){return null},setItem(){}},matchMedia:()=>media};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('client/workflow.js','utf8'),ctx);
+assert.equal(nodes.designLab.hidden,false);assert.equal(nodes.productionWorkspace.hidden,true);assert.equal(nodes.designSettings.open,false);assert(nodes.projectDimensions.textContent.includes('5 dải đứng'));
+let prevented=false;nodes.workTabDesign.onkeydown({key:'ArrowRight',preventDefault(){prevented=true}});assert(prevented);assert.equal(nodes.productionWorkspace.hidden,false);assert.equal(nodes.workTabPrint.attrs['aria-selected'],'true');assert.equal(nodes.workTabDesign.tabIndex,-1);assert.equal(focused,'workTabPrint');
+nodes.workTabPrint.onkeydown({key:'Home',preventDefault(){}});assert.equal(nodes.designLab.hidden,false);assert.equal(rendered,1);
+nodes.tabCamera.onkeydown({key:'End',preventDefault(){}});assert.equal(nodes.designBuild.hidden,false);assert.equal(nodes.designCamera.hidden,true);assert.equal(nodes.tabBuild.tabIndex,0);assert.equal(nodes.tabCamera.tabIndex,-1);
+ctx.busy=true;nodes.workTabPrint.onclick();assert.equal(nodes.productionWorkspace.hidden,true);ctx.busy=false;
+nodes.editDimensions.onclick();assert.equal(nodes.productionWorkspace.hidden,false);assert.equal(focused,'width');
+nodes.designUploadImage.onclick();assert.equal(clicked,'imageFile');for(const fn of events['wallprint:image'])fn({detail:{file:{}}});assert.equal(ctx.designState.source,'image');assert.equal(nodes.designLab.hidden,false);
+for(const fn of events['wallprint:image'])fn({detail:{file:{wallDesignData:{}}}});assert.equal(nodes.productionWorkspace.hidden,false);
+media.matches=false;media.change();assert.equal(nodes.designSettings.open,true);
+ctx.current=null;for(const fn of events['wallprint:update'])fn();assert(nodes.projectDimensions.textContent.includes('Kiểm tra'));
+console.log('PASS: workspace/settings keyboard tabs, busy-state guard, upload/apply handoff, responsive disclosure, dimension recovery');

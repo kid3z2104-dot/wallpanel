@@ -1,0 +1,12 @@
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=dirname(dirname(fileURLToPath(import.meta.url))),output=mkdtempSync(join(tmpdir(),'deka-check-')),env={...process.env,DEKA_TEST_OUTPUT:output},results=[];
+const nodeTests=['tests/build.mjs','verify.cjs','tests/precision.cjs','tests/production.cjs','tests/studio.cjs','tests/workflow.cjs','tests/design.cjs','tests/materials.cjs','tests/render.cjs','tests/print.cjs','tests/psd.cjs','tests/design-ui.cjs','tests/api.mjs','tests/api-production.mjs','tests/adobe-api.mjs','tests/adobe-roi.cjs','tests/lobby.cjs','tests/lobby-ui.cjs','tests/signature-core.cjs','tests/signature-render.cjs','tests/signature-3d.mjs','tests/signature-ui.cjs','tests/signature-ai.mjs','tests/pipeline.cjs','tests/pipeline-worker.cjs','tests/pipeline-api.mjs','tests/pipeline-ui.cjs'];
+function run(command,args,label){const start=Date.now(),r=spawnSync(command,args,{cwd:root,env,stdio:'inherit'});results.push({check:label,passed:r.status===0&&!r.error,durationMs:Date.now()-start});if(r.error)console.error(r.error.message);if(r.status!==0||r.error)throw Error(label+' failed.');}
+let passed=false;try{run(process.execPath,['scripts/build.mjs'],'build');for(const file of nodeTests)run(process.execPath,[file],file);
+ if(process.argv.includes('--native')){const candidates=process.env.DEKA_PYTHON?[[process.env.DEKA_PYTHON,[]]]:process.platform==='win32'?[['python',[]],['py',['-3']]]:[['python3',[]],['python',[]]];const python=candidates.find(([cmd,args])=>spawnSync(cmd,[...args,'-c','import sys; assert sys.version_info >= (3,10)'],{cwd:root,env,stdio:'ignore'}).status===0);if(!python)throw Error('Python3.10+ missing. Set DEKA_PYTHON to its executable.');for(const file of ['tests/native_print.py','tests/print_verify.py','tests/psd_verify.py','tests/grid_native.py','tests/pipeline_verify.py'])run(python[0],[...python[1],file],file);}
+ passed=true;console.log('All '+results.length+' checks passed.');
+}catch(e){console.error(e.message);process.exitCode=1;}finally{mkdirSync(join(root,'.reports'),{recursive:true});writeFileSync(join(root,'.reports','checks.json'),JSON.stringify({passed,native:process.argv.includes('--native'),artifactDirectory:output,results},null,2)+'\n');if(passed&&!process.argv.includes('--keep-artifacts'))rmSync(output,{recursive:true,force:true});else console.log('Artifacts retained at '+output);}

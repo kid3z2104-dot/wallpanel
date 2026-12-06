@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<defs>
+<linearGradient id="stone" x2=".7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#413832"/><stop offset=".43" stop-color="#27221f"/><stop offset=".82" stop-color="#37302b"/><stop offset="1" stop-color="#211d19"/></linearGradient>
+<linearGradient id="warm"><stop stop-color="#493329"/><stop offset=".27" stop-color="#9b724e"/><stop offset=".66" stop-color="#584132"/><stop offset="1" stop-color="#2b221d"/></linearGradient>
+<linearGradient id="mono" x2="0" y2="1"><stop stop-color="#54473c"/><stop offset=".55" stop-color="#362d27"/><stop offset="1" stop-color="#28221e"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#a97448" stop-opacity=".48"/><stop offset="1" stop-color="#684329" stop-opacity="0"/></radialGradient>
+<pattern id="flute" width="23" height="700" patternUnits="userSpaceOnUse"><path d="M0 0H23V700H0z" fill="#1e1714"/><path d="M3 0H14V700H3z" fill="#463029"/><path d="M14 0H18V700H14z" fill="#281c17"/><path d="M3 0V700" stroke="#6a4b38" stroke-width="1.15"/><rect width="23" height="700" fill="url(#fineGrain)"/><rect width="23" height="700" fill="url(#woodShadow)"/></pattern>
+<linearGradient id="woodShadow" x2="0" y2="1"><stop stop-color="#0f0b09" stop-opacity=".18"/><stop offset=".5" stop-color="#73482b" stop-opacity=".12"/><stop offset="1" stop-color="#090707" stop-opacity=".42"/></linearGradient>
+<pattern id="fineGrain" width="71" height="177" patternUnits="userSpaceOnUse"><path d="M5 0c0 69 2 81 .8 177M13 0c2 61 0 110 2 177M27 0c-1 81 3 117 1 177M50 0c2 56 0 111 2 177M66 0c-2 59 0 122-1 177" stroke="#b17d61" stroke-width=".8" stroke-opacity=".28" fill="none"/></pattern>
+<filter id="stoneGrain"><feTurbulence type="fractalNoise" baseFrequency=".51 .68" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="stoneVein"><feTurbulence type="fractalNoise" baseFrequency=".015 .022" numOctaves="4" seed="11"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<path fill="url(#stone)" d="M0 0H1600V1000H0z"/>
+<path d="M215 0V359M1385 0V359" stroke="#151211" stroke-width="4" opacity=".43"/>
+<path d="M36 367H212V1000H36zM1388 367H1564V1000H1388z" fill="url(#flute)"/>
+<path d="M181 1000V804C181 536 451 377 800 377S1419 536 1419 804V1000Z" fill="#15110f" stroke="#10100e" stroke-width="9"/>
+<path d="M216 1000V814C216 554 473 403 800 403S1384 554 1384 814V1000Z" fill="url(#mono)"/>
+<path d="M215 1000V814C215 550 471 401 800 401S1385 550 1385 814V1000" fill="none" stroke="#695446" stroke-width="3" opacity=".48"/>
+<path d="M188 1000V806C188 543 455 382 800 382S1412 543 1412 806V1000" fill="none" stroke="#0e0c0b" stroke-width="4" opacity=".72"/>
+<ellipse cx="270" cy="741" rx="210" ry="275" fill="url(#halo)"/><ellipse cx="1330" cy="741" rx="210" ry="275" fill="url(#halo)"/>
+<path d="M215 981C359 938 411 696 602 670C454 710 394 955 239 999Z M1385 981C1241 938 1189 696 998 670C1146 710 1206 955 1361 999Z" fill="#7a5d46" opacity=".62"/>
+<path d="M242 999C381 936 447 784 567 756M1358 999C1219 936 1153 784 1033 756" fill="none" stroke="#241a14" stroke-width="7" opacity=".8"/>
+<path d="M221 875V812C222 693 269 645 308 601 M1379 875V812C1378 693 1331 645 1292 601" fill="none" stroke="#c69b72" stroke-width="4" opacity=".48"/>
+<rect width="1600" height="1000" filter="url(#stoneVein)" opacity=".29" style="mix-blend-mode:soft-light"/><rect width="1600" height="1000" filter="url(#stoneGrain)" opacity=".19" style="mix-blend-mode:soft-light"/></svg>

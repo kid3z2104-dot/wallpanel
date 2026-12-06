@@ -1,0 +1,15 @@
+{
+  "name": "deka-visual-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DEKA Visual Lab source and reproducible Worker build",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:renderer": "npm run build --prefix scripts/renderer-build",
+    "test": "node scripts/check.mjs",
+    "check:native": "node scripts/check.mjs --native",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": { "@napi-rs/canvas": "0.1.100" }
+}

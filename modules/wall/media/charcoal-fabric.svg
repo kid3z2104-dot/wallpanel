@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+<defs>
+ <pattern id="weave" width="12" height="12" patternUnits="userSpaceOnUse">
+  <rect width="12" height="12" fill="#2b2928"/>
+  <path d="M0 2H12M0 8H12" stroke="#1a1919" stroke-width="1.6"/>
+  <path d="M1 5h4m2 0h3M2 11h3m1 0h4" stroke="#403d3a" stroke-width="1" opacity=".56" stroke-linecap="round"/>
+  <path d="M2 1v3m6-3v3m-3 3v3m6-3v3" stroke="#4d4844" stroke-width=".9" opacity=".54" stroke-linecap="round"/>
+ </pattern>
+ <filter id="micro"><feTurbulence type="fractalNoise" baseFrequency=".7 .76" numOctaves="3" seed="27" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="nap"><feTurbulence type="fractalNoise" baseFrequency=".023 .068" numOctaves="3" seed="31" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<rect width="192" height="192" fill="url(#weave)"/>
+<rect width="192" height="192" filter="url(#nap)" opacity=".27" style="mix-blend-mode:soft-light"/>
+<rect width="192" height="192" filter="url(#micro)" opacity=".22" style="mix-blend-mode:soft-light"/>
+</svg>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#12100f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DEKA Wall"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><title>DEKA Wall Design</title></head><body>
+<div class="shell">
+<header><a href="./" aria-label="DEKA Wall"><strong>DEKA<span>.</span></strong> <small>STUDIO / 01</small></a><button id="installBtn" type="button">Cài lên iPhone</button></header>
+<main><section class="intro"><p class="eyebrow">LIVE SET · BACKGROUND REVIEW</p><h1>Chọn phông.<br><em>Giữ mắt ở MC.</em></h1><p>So mẫu trong cùng khung livestream. Chuyển sang Cam A, bố trí lens hoặc xưởng in mà không cần mở app khác.</p></section>
+<div class="work"><section class="viewcard" aria-label="Xem mẫu vách"><div class="mode" role="group" aria-label="Chế độ xem"><button data-mode="camera" aria-pressed="true">Khung live · 16:9</button><button data-mode="wall" aria-pressed="false">Toàn vách · 8:5</button></div>
+<div class="stage" id="stage" data-mode="camera"><div class="wall-window"><img id="wall" src="media/wall-2.svg" alt="Minh họa mẫu Vòm lửng và sóng đá"></div>
+<div class="studio"><div class="floor"><div class="floor-return"></div></div><div class="chair"></div><img class="mc" src="media/mc.png" alt="MC mẫu giữ cố định trong khung"><div class="desk"></div></div>
+<div class="guides" id="guides" hidden><div class="axis"></div><div class="quiet"></div></div>
+<div class="stage-label"><i></i><span id="stageLabel">MOCKUP · CAM A</span></div></div>
+<div class="caption"><span id="cap">MC mẫu và bàn kính giữ cùng vị trí.</span><div class="caption-tools"><label><input type="checkbox" id="guide"> Đường căn</label><button id="fabricBtn" type="button" aria-haspopup="dialog">Cận sàn</button></div></div></section>
+<section class="choices" aria-label="Chọn mẫu"><div class="choices-head"><div><p class="eyebrow">CONCEPT BOARD</p><h2>Ba phương án</h2></div><span>4,0 × 2,5 M</span></div>
+<div class="tiles"><button data-choice="1" aria-pressed="false"><img src="media/wall-1.svg" alt=""><span><i>01</i> Khung đá âm</span></button><button data-choice="2" aria-pressed="true"><img src="media/wall-2.svg" alt=""><span><i>02</i> Vòm lửng, sóng đá</span></button><button data-choice="3" aria-pressed="false"><img src="media/wall-3.svg" alt=""><span><i>03</i> Chữ V tách cánh</span></button></div>
+<p id="description">Vòm tối và sóng đá lùi sang hai mép, giữ vùng sau mặt MC yên.</p>
+<div class="adjust"><label for="exposure">Độ sáng phông</label><output id="brightness">100%</output><input id="exposure" type="range" min="55" max="125" value="100"><button type="button" id="reset">Về mặc định</button></div>
+<div class="upload"><label for="upload">Thử ảnh phông riêng</label><input type="file" id="upload" accept="image/png,image/jpeg,image/webp,image/svg+xml"><p id="status" role="status">Ảnh được đọc trên máy, không gửi lên máy chủ.</p></div>
+</section></div>
+<section class="resources" aria-labelledby="resourcesTitle">
+<div class="resource-head"><div><p class="eyebrow">MATERIAL LIBRARY</p><h2 id="resourcesTitle">Tài nguyên decal</h2></div><label class="resource-import" for="resourceImport">Nhập bộ ảnh</label><input id="resourceImport" type="file" accept=".json,application/json" class="visually-hidden"></div>
+<p>Chọn chi tiết để lấy ý tưởng làm vách. Ảnh gốc nhập riêng và chỉ lưu trên thiết bị này.</p>
+<p id="resourceStatus" role="status" hidden></p><div id="resourceGrid" class="resource-grid"></div>
+</section>
+<footer>Mockup ý tưởng, không phải ảnh ghi từ camera thật hay file in. Mẫu vách giữ chi tiết chính dưới 1,60 m; mô phỏng chân sàn 20 cm không thuộc phần decal.</footer></main>
+<dialog id="fabric" aria-labelledby="fabricTitle"><p class="eyebrow">MATERIAL STUDY · 01</p><h2 id="fabricTitle">Sàn vải charcoal</h2><div class="fabric-swatch" role="img" aria-label="Cận cảnh hoa văn sợi vải charcoal với mép nối chìm"></div><p class="fabric-note">Vải tối lì, sợi dệt nhỏ. Dải sàn giả 20 cm nối đồng mức với sàn thật. Bóng mềm ở chân vách, không viền sáng.</p><form method="dialog"><button>Đóng</button></form></dialog>
+<dialog id="install"><h2>Đưa DEKA Wall lên iPhone</h2><ol><li>Mở link bằng <strong>Safari</strong>.</li><li>Bấm <strong>Chia sẻ</strong> → <strong>Thêm vào Màn hình chính</strong>.</li><li>Bật <strong>Mở dưới dạng ứng dụng web</strong> nếu có, rồi bấm <strong>Thêm</strong>.</li></ol><form method="dialog"><button>Đóng</button></form></dialog>
+<dialog id="resourceDialog" aria-labelledby="resourceTitle"><h2 id="resourceTitle"></h2><img id="resourceImage" class="resource-image" hidden alt=""><p id="resourceNote"></p><label for="resourcePrompt">Prompt tạo decal</label><textarea id="resourcePrompt" rows="7" readonly></textarea><div class="resource-actions"><button id="resourceCopy" type="button">Sao chép prompt</button><form method="dialog"><button>Đóng</button></form></div><p id="copyStatus" role="status"></p></dialog>
+</div><script src="app.js" defer></script><script src="resources.js" defer></script></body></html>

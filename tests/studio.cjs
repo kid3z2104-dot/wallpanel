@@ -1,0 +1,17 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const {createCanvas,Image}=require('@napi-rs/canvas');
+const values={layout:'inside',width:'400',height:'240',left:'40',right:'40',roll:'110',length:'300',overlap:'2',bleed:'.3',margin:'0',ppi:'100',labelSize:'3',labelPlace:'band',labelColor:'blend',tile:'512',aiOverlap:'64',focusX:'50',focusY:'50',exportFormat:'pdf',pdfScale:'1',colorMode:'srgb',provider:'magnific',feather:'24',wallUnit:'cm'};
+const nodes={},events={};function canvas(){const c=createCanvas(1,1);c.toBlob=cb=>cb(new Blob([c.toBuffer('image/png')],{type:'image/png'}));c.classList={toggle(){},add(){},remove(){}};c.addEventListener=()=>{};return c;}
+function el(id){if(nodes[id])return nodes[id];const e=['editor','preview','assemblyCanvas'].includes(id)?canvas():{};return nodes[id]=Object.assign(e,{value:values[id]||'',hidden:false,checked:true,disabled:false,addEventListener(){},classList:{toggle(){},add(){},remove(){}},setAttribute(){},showModal(){},close(){}});}
+const document={getElementById:el,querySelector:()=>el('upload'),querySelectorAll:()=>[],createElement:()=>canvas(),addEventListener(name,fn){(events[name]??=[]).push(fn);},dispatchEvent(e){for(const f of events[e.type]||[])f(e);},hidden:false};
+const ctx={document,WallCore:require('../client/core.js'),WallPrint:require('../client/print.js'),localStorage:{getItem(){return null},setItem(){}},requestAnimationFrame:()=>0,cancelAnimationFrame(){},setInterval(){},setTimeout,Blob,File,FormData,Image,Event,CustomEvent,TextEncoder,URL,crypto,console,confirm:()=>false,fetch:async path=>Response.json(path==='/api/jobs'?{jobs:[]}:{magnific:false,adobe:false,encrypted:true})};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('client/app.js','utf8'),ctx);vm.runInContext(fs.readFileSync('client/studio.js','utf8'),ctx);
+assert.equal(vm.runInContext('current.p.total',ctx),400);assert.equal(Number(nodes.height.value),2.4);assert.equal(nodes.wallUnit.value,'m');
+vm.runInContext("switchUnit('m')",ctx);assert.equal(Number(nodes.width.value),4);assert.equal(vm.runInContext('current.p.total',ctx),400);
+vm.runInContext("switchUnit('mm')",ctx);assert.equal(Number(nodes.width.value),4000);assert.equal(vm.runInContext('current.p.total',ctx),400);
+vm.runInContext("switchUnit('cm')",ctx);
+const c=createCanvas(800,480);c.getContext('2d').fillRect(0,0,800,480);const buffer=c.toBuffer('image/png'),im=new Image();im.src=buffer;Object.defineProperties(im,{naturalWidth:{value:800},naturalHeight:{value:480}});ctx.testImage=im;ctx.testFile=new File([buffer],'source.png',{type:'image/png'});
+vm.runInContext("image=testImage;studioState.currentFile=testFile;studioState.region={x:100,y:100,w:200,h:150};drawEditor();preflight();",ctx);
+(async()=>{const input=await vm.runInContext("inputForAI('adobe')",ctx);assert(input.source.size>0&&input.mask.size>0);assert.equal(input.placement.selection.x,100);assert.equal(input.placement.selection.w,200);assert.equal(input.source.type,'image/png');const hash=await vm.runInContext('hashFile(testFile)',ctx);assert.equal(hash.length,64);assert(nodes.preflight.innerHTML.includes('100 PPI'));
+vm.runInContext("$('height').value=123;$('standardHeight').onclick();",ctx);assert.equal(vm.runInContext('current.p.height',ctx),240);
+console.log('PASS: 2.4 m default/reset; full frontend scripts initialize, cm/m/mm conversion, ROI crop/mask, preflight and source hashing');})();

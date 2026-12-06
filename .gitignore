@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.sites-runtime/
+node_modules/
+.impeccable/cache/
+.impeccable/screenshots/
+.impeccable/reports/
+.agents/skills/impeccable/scripts/bin/
+
+.reports/
+.venv/
+.venv-*/
+.DS_Store
+Thumbs.db
+
+# Rebuild deployment artifacts locally.
+dist/

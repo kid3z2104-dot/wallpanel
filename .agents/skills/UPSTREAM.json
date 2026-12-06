@@ -1,0 +1,23 @@
+{
+  "skills": [
+    {
+      "name": "impeccable",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "sourcePath": ".agents/skills/impeccable",
+      "installation": "project-local manual copy per upstream README",
+      "skillSha256": "dc7c49c1ad645d0ab8737e852419bba0a9db27cdceebad3630e88d5f772813be"
+    },
+    {
+      "name": "webapp-testing",
+      "repository": "https://github.com/ComposioHQ/awesome-codex-skills",
+      "commit": "0930e1373789d2eda449039f7ac154b33031de89",
+      "sourcePath": "webapp-testing",
+      "installation": "project-local manual copy per upstream README",
+      "skillSha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2"
+    }
+  ],
+  "autoUpdate": false,
+  "hooksInstalled": false,
+  "browserRuntimeInstalled": false
+}
