@@ -34,7 +34,7 @@ function update(){
  $('coverage').textContent=vi.format(a.coverage>.9999?100:Math.min(99.9,100*a.coverage))+'%';
  $('coverage').dataset.status=a.coverage>.9999?'ok':'warn';
  $('coverageNote').textContent=a.coverage>.9999?'Ảnh phủ kín khung theo hình học, chưa tính vật che.':'Khung còn phần ngoài vùng ảnh. Thử chỉnh góc Cam A hoặc zoom.';
- $('fitNote').textContent=mode==='cover'?'Giữ tỷ lệ ảnh, cắt khoảng 12,5% ở mỗi mép trái/phải để lấp đầy phông.':'Giữ đủ ảnh, thừa khoảng 31 cm ở mỗi mép trên/dưới mặt phông.';
+ const fitted=plane(mode);$('fitNote').textContent=mode==='cover'?'Giữ tỷ lệ ảnh; cắt '+Math.max(0,(1-fitted.u)*50).toFixed(2)+'% mỗi mép ngang để phủ tường 2 m.':'Giữ đủ ảnh; khoảng trống '+Math.max(0,(SET.wall.h-fitted.h)/20).toFixed(2)+' cm mỗi mép trên/dưới. Không có sàn.';
  $('frameLabel').textContent={camera:'CAM A · '+f+' mm',background:'ẢNH GỐC · 2000 × 1250',reference:'HỒ SƠ · CAM A 32 mm'}[view];
  syncPlan(c);
  if(render&&view==='camera')render(c,mode);
@@ -168,8 +168,6 @@ function viewport(){
    ctx.restore();
   }
   ctx.fillStyle='#13100e';ctx.fillRect(0,0,W,H);
-  const floor=ctx.createLinearGradient(0,H*.55,0,H);floor.addColorStop(0,'#201912');floor.addColorStop(1,'#11100e');
-  fill([[0,0,0],[4000,0,0],[4000,3700,0],[0,3700,0]],floor);
   const wall=SET.wall,p=plane(mode);
   fill(rect(wall.x,wall.y,0,wall.h,wall.w),'#211a14');
   texture(art,wall.x,wall.y,(wall.h-p.h)/2,(wall.h+p.h)/2,p.w,p.u);

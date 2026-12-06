@@ -3,7 +3,7 @@ for(const m of fs.readFileSync('client/index.html','utf8').matchAll(/id="(lobby[
 ctx.DOMMatrix=require('@napi-rs/canvas').DOMMatrix;
 vm.runInContext(fs.readFileSync('client/lobby-ui.js','utf8'),ctx);
 (async()=>{
-await new Promise(r=>setTimeout(r,20));nodes.lobbyPreset.onclick();assert.equal(vm.runInContext('current.p.total',ctx),1680.2);assert.equal(vm.runInContext('current.p.height',ctx),250);assert.equal(vm.runInContext('sigState.params.lobby.count',ctx),4);assert.equal(nodes.ppi.value,100);
+await new Promise(r=>setTimeout(r,20));nodes.lobbyPreset.onclick();assert.equal(vm.runInContext('current.p.total',ctx),1680.2);assert.equal(vm.runInContext('current.p.height',ctx),200);assert.equal(vm.runInContext('sigState.params.lobby.count',ctx),4);assert.equal(nodes.ppi.value,100);
 nodes.lobbyConcepts.onclick();assert.equal(vm.runInContext('new Set(sigState.concepts.map(c=>c.params.lobby.style)).size',ctx),3);assert.equal(vm.runInContext('sigState.params.source',ctx),'parametric');
 nodes.lobbyStation.value='2';nodes.lobbyStation.onchange();assert.equal(vm.runInContext('sigC().x',ctx),1050.125);assert.equal(vm.runInContext('sigC().hostX',ctx),.625);
 nodes.sigCameraLock.onclick();nodes.sigCameraX.value='1030';for(const f of events['sigCameraX:input']||[])f();nodes.lobbySaveCamera.onclick();nodes.lobbyStation.value='1';nodes.lobbyStation.onchange();nodes.lobbyStation.value='2';nodes.lobbyStation.onchange();assert.equal(vm.runInContext('sigC().x',ctx),1030);

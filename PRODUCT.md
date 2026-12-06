@@ -6,7 +6,7 @@ A Vietnamese tool for designing and preparing wall decals/panels for livestreams
 
 ## Primary jobs
 
-1. Set actual wall/main/side dimensions, normally 2.4 m high.
+1. Set actual wall/main/side dimensions, normally 2 m high.
 2. Choose original artwork/materials or upload an image; inspect the host, logo and camera region.
 3. Generate a master or run a provider-backed ROI edit/upscale, then review it before applying.
 4. Check full-height strip geometry and review gates; export browser PDF/TIFF/PNG or a native TIFF16 bundle for larger panels.

@@ -28,6 +28,7 @@ def output_fingerprint(job):
 def validate(job):
     if job.get('schema')!='deka-native-v1':raise ValueError('Unsupported native job schema.')
     p=job['plan'];W,H=p['widthPx'],p['heightPx']
+    if not (0 < p['height'] <= 200):raise ValueError('Finished wall height must be at most 200 cm (2 m).')
     if p.get('splitMode')!='vertical-strips' or not(0<W<=1000000 and 0<H<=100000):raise ValueError('Invalid global print raster.')
     if hashlib.sha256(sig(p).encode()).hexdigest()!=job['planFingerprint']:raise ValueError('Geometry fingerprint mismatch.')
     if job.get('outputFingerprint') and output_fingerprint(job)!=job['outputFingerprint']:raise ValueError('Output settings fingerprint mismatch.')
@@ -163,7 +164,9 @@ def main():
         work=Path(td);source,profile=source_array(args.master,work);H,W=source.shape[:2];source_bits=source.dtype.itemsize*8
         if not args.review and (W,H)!=(p['widthPx'],p['heightPx']):raise ValueError(f'Master is {W}x{H}; production requires {p["widthPx"]}x{p["heightPx"]}. Upscale/stitch first. No automatic resizing is performed.')
         if args.review:
-            if abs(W/H-p['total']/p['height'])>.001:raise ValueError('Review master must already match the wall ratio; crop the master first.')
+            # Accept only the aspect uncertainty caused by rounding each dimension to a pixel.
+            ratio=p['total']/p['height']
+            if not ((W-.5)/(H+.5) <= ratio <= (W+.5)/(H-.5)):raise ValueError('Review master must already match the wall ratio; crop the master first.')
             p=review_plan(p,s,W,H)
         rgb=normalized_rgb(source,profile,srgb,work);del source
         report={'schema':'deka-native-qc-v1','status':'review_only' if args.review else 'technical_pass','reviewOnly':args.review,'planFingerprint':job['planFingerprint'],'outputFingerprint':job.get('outputFingerprint'),'outputIccSha256':hashlib.sha256(target).hexdigest(),'colorMode':mode,'sourcePreviewSha256':job.get('sourcePreviewSha256'),'masterSha256':sha_file(args.master),'masterPixels':[W,H],'sourceBitsPerChannel':source_bits,'outputBitsPerChannel':16,'assumedSourceSrgb':not bool(profile),'allChecksPassed':False,'files':[],'seams':[],'note':'Local native report, not a server signature. Human material/camera/print-proof approval is separate.'}

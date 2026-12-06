@@ -2,6 +2,7 @@
 'use strict';
 function plan(s){
  s={bleed:0,margin:0,...s};const native=s.renderTarget==='native',geometryVersion=s.geometryVersion===4?4:5;
+ if(s.height>200)throw Error('Chiều cao tường tối đa 200 cm (2 m).');
  const positive=['width','height','roll','length','ppi','labelSize','tile'];
  for(const k of positive)if(!Number.isFinite(s[k])||s[k]<=0)throw Error('Thông số phải là số dương: '+k);
  for(const k of ['left','right','overlap','aiOverlap','bleed','margin'])if(!Number.isFinite(s[k])||s[k]<0)throw Error('Thông số không hợp lệ: '+k);

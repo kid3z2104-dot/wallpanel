@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict');
 const {plan,aiPlan}=require('../client/core.js');
-const base={layout:'inside',width:400,height:240,left:40,right:40,roll:110,length:300,overlap:2,bleed:.3,margin:.2,ppi:100,labelSize:3,labelPlace:'band',tile:512,aiOverlap:64,focusX:50,focusY:50};
+const base={layout:'inside',width:400,height:200,left:40,right:40,roll:110,length:300,overlap:2,bleed:.3,margin:.2,ppi:100,labelSize:3,labelPlace:'band',tile:512,aiOverlap:64,focusX:50,focusY:50};
 let layouts=0,rejected=0;
-for(const width of [83.17,127.333,399.99,400,687.21])for(const height of [240,243.317,480.1])for(const ppi of [75,100,150,200])for(const layout of ['inside','wrap']){
+for(const width of [83.17,127.333,399.99,400,687.21])for(const height of [160,183.317,200])for(const ppi of [75,100,150,200])for(const layout of ['inside','wrap']){
  const s={...base,width,height,ppi,layout,left:width*.13,right:width*.17,length:Math.max(300,height+10)};if((height+5)/2.54*ppi>15900){assert.throws(()=>plan(s),/không cắt thành hàng ngang/);rejected++;continue;}const p=plan(s);assert(p.audit.ok);assert.equal(p.audit.coveredPixels,p.widthPx*p.heightPx);
  for(const v of p.panels){assert.equal(v.row,1);assert.equal(v.pxY,0);assert.equal(v.pxCoreY1,p.heightPx);assert.equal(v.overlapBottom,0);assert.equal(v.neighbors.top,null);assert.equal(v.neighbors.bottom,null);assert(v.printW<=s.roll+1e-8);assert(v.printH<=s.length+1e-8);assert(Math.abs(v.pxW/v.printW-p.pixelsPerCmX)<1e-10);assert(Math.abs(v.pxH/v.printH-p.pixelsPerCmY)<1e-10);assert.equal(v.pxCoreX1-v.pxX,v.pxCoreW);assert.equal(v.pxCoreY1-v.pxY,v.pxCoreH);}
  const ids=new Map(p.panels.map(v=>[v.id,v]));for(const seam of p.seams){assert.equal(seam.axis,'x');const a=ids.get(seam.from),b=ids.get(seam.to),g=seam.global;

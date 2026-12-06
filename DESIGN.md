@@ -20,7 +20,7 @@ Scores are heuristic and incomplete evidence stays unknown. Missing MC/matte or 
 
 ## Compatibility and verification
 
-Production retains existing browser/native export, full-height vertical strips, default2.4m height, shared integer raster, ICC/bleed/margins/numbering band, Adobe/Magnific jobs and legacy tools. Advanced Production exposes the prior design workspace. Legacy project metadata keeps its original app/version marker for import compatibility. Signature state and print source model are additive project fields.
+Production retains existing browser/native export, full-height vertical strips, default2m height, shared integer raster, ICC/bleed/margins/numbering band, Adobe/Magnific jobs and legacy tools. Advanced Production exposes the prior design workspace. Legacy project metadata keeps its original app/version marker for import compatibility. Signature state and print source model are additive project fields.
 
 Native-canvas and DOM harness checks verify behavior, geometry, masks and print pixels. No managed `cua_repl.js` is available; actual browser layout, GPU/PBR output and touch/accessibility conformance remain unverified. No screenshot of a synthetic test host is a product image or proof of preserving the user's photo.
 

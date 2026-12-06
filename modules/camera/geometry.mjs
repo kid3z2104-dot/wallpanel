@@ -2,7 +2,7 @@
 // PDF convention: x across the room, y from the backdrop wall, h above floor.
 export const SET = Object.freeze({
  room:[4000,5000,3200],
- wall:{x:2000,y:120,w:3000,h:2500},
+ wall:{x:2000,y:120,w:3000,h:2000},
  mc:{x:2000,y:1750,head:1180},
  cam:{x:2000,y:4300,h:1500,yaw:180,tilt:12,focal:32,sensor:23.1},
  table:{x:2000,y:2375,w:2500,d:1250,yaw:0},

@@ -3,7 +3,7 @@ const nodes={},events={};let focused=null,clicked=null,rendered=0;
 const el=id=>nodes[id]??={id,hidden:id==='productionWorkspace',open:true,attrs:{},setAttribute(k,v){this.attrs[k]=v},focus(){focused=id},click(){clicked=id},addEventListener(name,fn){(events[id+':'+name]??=[]).push(fn)}};
 const document={getElementById:el,addEventListener(name,fn){(events[name]??=[]).push(fn)}};
 const media={matches:true,addEventListener(name,fn){this.change=fn}};
-const ctx={document,current:{p:{total:400,height:240,panels:Array(5)}},fmt:String,busy:false,designState:{source:'template'},designRender(){rendered++},localStorage:{getItem(){return null},setItem(){}},matchMedia:()=>media};
+const ctx={document,current:{p:{total:400,height:200,panels:Array(5)}},fmt:String,busy:false,designState:{source:'template'},designRender(){rendered++},localStorage:{getItem(){return null},setItem(){}},matchMedia:()=>media};
 vm.createContext(ctx);vm.runInContext(fs.readFileSync('client/workflow.js','utf8'),ctx);
 assert.equal(nodes.designLab.hidden,false);assert.equal(nodes.productionWorkspace.hidden,true);assert.equal(nodes.designSettings.open,false);assert(nodes.projectDimensions.textContent.includes('5 dải đứng'));
 let prevented=false;nodes.workTabDesign.onkeydown({key:'ArrowRight',preventDefault(){prevented=true}});assert(prevented);assert.equal(nodes.productionWorkspace.hidden,false);assert.equal(nodes.workTabPrint.attrs['aria-selected'],'true');assert.equal(nodes.workTabDesign.tabIndex,-1);assert.equal(focused,'workTabPrint');

@@ -7,7 +7,7 @@ const designs={
 };
 const tiles=[...document.querySelectorAll('[data-choice]')];
 const modes=[...document.querySelectorAll('[data-mode][aria-pressed]')];
-let chosen='2',mode='camera',custom=null;
+let chosen='2',mode='wall',custom=null;
 function render(){
  for(const b of tiles)b.setAttribute('aria-pressed',String(b.dataset.choice===chosen));
  for(const b of modes)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
@@ -16,7 +16,7 @@ function render(){
  if($('wall').getAttribute('src')!==src)$('wall').src=src;
  $('wall').alt=chosen==='custom'?'Ảnh phông riêng':'Minh họa mẫu '+designs[chosen][0];
  $('description').textContent=chosen==='custom'?'Đang thử ảnh riêng. Trong khung live, ảnh được cắt để lấp vùng phông; toàn vách giữ nguyên tỷ lệ.':designs[chosen][1];
- $('stageLabel').textContent=mode==='camera'?'MOCKUP · CAM A':'WALL · 4.000 × 2.500 MM';
+ $('stageLabel').textContent=mode==='camera'?'MOCKUP · CAM A':'WALL · 4.000 × 2.000 MM';
  $('cap').textContent=mode==='camera'?'MC mẫu và bàn kính giữ cùng vị trí.':'Minh họa bố cục toàn vách, chưa phải file in.';
  $('guides').hidden=!$('guide').checked||mode!=='camera';
  $('guide').disabled=mode!=='camera';
@@ -26,7 +26,7 @@ function render(){
 for(const b of tiles)b.addEventListener('click',()=>{chosen=b.dataset.choice;render();});
 for(const b of modes)b.addEventListener('click',()=>{mode=b.dataset.mode;render();});
 $('guide').addEventListener('change',render);$('exposure').addEventListener('input',render);
-$('reset').addEventListener('click',()=>{chosen='2';mode='camera';$('guide').checked=false;$('exposure').value=100;render();});
+$('reset').addEventListener('click',()=>{chosen='2';mode='wall';$('guide').checked=false;$('exposure').value=100;render();});
 $('fabricBtn').addEventListener('click',()=>$('fabric').showModal());
 $('installBtn').addEventListener('click',()=>$('install').showModal());
 $('upload').addEventListener('change',()=>{
