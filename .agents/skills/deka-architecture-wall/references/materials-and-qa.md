@@ -30,4 +30,3 @@ For each chosen material, log asset name, exact URL, license, map sizes, intende
 - Wall 20 m with 2.500 mm provisional height: mark the preview 8:1, preserve the preset as distinct, and do not call the preview press-ready.
 - Four fixed hosts: use four protected camera zones, not a repeated bright centerpiece or four print strips.
 - Glass on an unmeasured cyclorama: keep it a mockup; list missing control points and verify foreground separately.
-
