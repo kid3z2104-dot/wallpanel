@@ -1,0 +1,16 @@
+DEKA ARCHITECTURAL BACKGROUND — MASTER PROMPT
+
+MODE: [WALL_ONLY by default | CAMERA_MOCKUP if a real frame is provided]
+WALL: [width × height in mm] | ratio: [W:H] | crop: [camera frame / guide]
+HOST AXIS: [measured position(s) or % of frame] | detail ceiling: [height from finished floor]
+DESIGN: [Sculpted Horizon / Offset Monolith / Timber Gallery / custom]
+
+Create ONE original, photorealistic architectural background for a livestream studio. Make the presenter, not the wall, the dominant subject on camera. Use the photos by role: ref 1 for dark stone planes and spaced vertical walnut; ref 2 only for the presenter, camera framing and glass desk; ref 3 for broad low stone waves; ref 4 only for beveled stone depth and warm shadow. Never collage or recreate the references. If using other references, follow their declared roles.
+
+Build in clearly readable layers: calm matte charcoal backing → a few large relief shapes toward the sides → restrained espresso walnut groups and subtle dark-bronze reveals. Reserve broad, quiet low-contrast negative space behind every presenter’s head and shoulders, following their actual camera axis rather than the midpoint of the whole wall. Keep signature details below the specified height; extend base materials plainly above it. Low warm edge bounce only toward the outer areas. No glowing frame, focal point, sharp V, converging diagonals, logo, or high-contrast joint behind a face.
+
+Select one architectural gesture: Horizon = one broad low stone fold that fades before the host zone; Monolith = a few offset large stone slabs with a recessed dark joint off-axis; Timber Gallery = irregular group spacing with broad dark gaps. Do not combine all three. Use realistic stone microtexture and natural wood grain at plausible scale, soft contact shadows, understated highlights and readable shadow detail. No plastic gloss, repetitive high-frequency slats, flat vector graphics, noisy marble or repeated gilding.
+
+WALL_ONLY: Output one orthographic front elevation, full bleed edge to edge, exact wall ratio if supported. No floor, no ceiling, no people, no glass desk, no furniture, no perspective, no labels, no margin. If the model cannot render the requested aspect ratio, generate a concept only; do not stretch it or claim it is to scale.
+
+CAMERA_MOCKUP: Use the supplied camera frame as the base. Composite only the calibrated wall mask, with the same crop, pose, foreground, chair, desk geometry and lighting. Keep the real face and clothing unchanged. Preserve glass edges and transparency; remove spill with a separate glass mask rather than making it opaque. If the input is only a single unmeasured image, label the result as an estimated mockup, not a calibrated render or recovered CAD. Do not merge this output into WALL_ONLY.
