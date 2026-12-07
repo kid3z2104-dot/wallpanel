@@ -2,9 +2,13 @@
 
 Ứng dụng thiết kế background studio và chuẩn bị file in, với năm không gian **Design · Camera · Compose · Compare · Production**. Source này dành cho Worker của Site đang sử dụng; không phải một Node HTTP server độc lập.
 
-## Lobby Studio
+## Wall Demo · giao diện chính
 
-Mở `/xuong-in/`: sảnh dài nhiều vị trí MC, ba bố cục bất đối xứng, layer editor, texture theo kích thước thật, kiểm tra trang phục và nguồn SVG/layer. [Workflow và giới hạn](docs/lobby-studio.md).
+`/` và `/xuong-in/` chỉ còn **Mặt tường** và **Mockup camera**: đúng tỷ lệ nhập, căn bốn góc trên ảnh thật, mask giữ MC/bàn, Before/After và tải PNG demo. Không có AI/bảng điểm/grid trên màn hình chính. Công cụ in và dữ liệu cũ giữ tại `/production/`. [Workflow và giới hạn](docs/wall-demo.md).
+
+## Lobby Studio · công cụ nâng cao
+
+Mở `/production/`: sảnh dài nhiều vị trí MC, ba bố cục bất đối xứng, layer editor, texture theo kích thước thật, kiểm tra trang phục và nguồn SVG/layer. [Workflow và giới hạn](docs/lobby-studio.md).
 
 ## Final Production
 

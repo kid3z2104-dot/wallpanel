@@ -1,7 +1,7 @@
 import {readFile,mkdir,writeFile,rm,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {printWorkerZip} from './build-inputs.mjs';
-const root=new URL('../',import.meta.url);const files=['index.html','style.css','core.js','app.js','print.js','studio.js','design-core.js','design-ui.js','design.css','materials.js','workflow.js','workbench.css','psd.js','layers-ui.js','production-core.js','production-ui.js','lobby-core.js','lobby-ui.js','signature-core.js','signature-render.js','signature-ui.js','signature.css','signature-3d.js','pipeline-core.js','pipeline-ui.js','pipeline-worker.js','pipeline.css','vendor/three-bundle.js','vendor/THREE-LICENSE.txt'];const assets={};
+const root=new URL('../',import.meta.url);const files=['demo.html','demo-core.js','demo.js','demo.css','index.html','style.css','core.js','app.js','print.js','studio.js','design-core.js','design-ui.js','design.css','materials.js','workflow.js','workbench.css','psd.js','layers-ui.js','production-core.js','production-ui.js','lobby-core.js','lobby-ui.js','signature-core.js','signature-render.js','signature-ui.js','signature.css','signature-3d.js','pipeline-core.js','pipeline-ui.js','pipeline-worker.js','pipeline.css','vendor/three-bundle.js','vendor/THREE-LICENSE.txt'];const assets={};
 for(const file of files)assets['/'+file]=await readFile(new URL('client/'+file,root),'utf8');
 const zip=await printWorkerZip(new URL('print-worker/',root));
 const binary={'/downloads/print-worker.zip':zip.toString('base64')};
@@ -12,13 +12,13 @@ assets['/native-readme.txt']=await readFile(new URL('native-print/README.txt',ro
 assets['/deka-master-prompt.txt']=await readFile(new URL('research/deka-master-prompt.txt',root),'utf8');
 binary['/deka-espresso-preview.jpg']={data:(await readFile(new URL('assets/deka-espresso-preview.jpg',root))).toString('base64'),type:'image/jpeg',filename:'deka-espresso-preview.jpg',inline:true};
 assets['/design-research.json']=await readFile(new URL('research/design-research.json',root),'utf8');
-const modes=[['/','Vách & tài nguyên'],['/camera/','Cam A · PTZ'],['/frame/','Lens & bố trí'],['/xuong-in/','Thiết kế & in']];
+const modes=[['/','Wall Demo'],['/camera/','Cam A · PTZ'],['/frame/','Lens & bố trí'],['/production/','Công cụ in']];
 function addNav(html,active,base=''){
  const nav='<link rel="stylesheet" href="/deka-navigation.css"><nav class="deka-nav" aria-label="DEKA Wall Design"><a class="deka-nav-brand" href="/">DEKA <span>WALL DESIGN</span></a><div>'+modes.map(([url,label])=>'<a href="'+url+'"'+(url===active?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div></nav>';
  return html.replace(/<head([^>]*)>/i,(m,a)=>'<head'+a+'>'+base).replace(/<body([^>]*)>/i,(m,a)=>'<body'+a+'>'+nav);
 }
 assets['/deka-navigation.css']=await readFile(new URL('modules/nav.css',root),'utf8');
-assets['/index.html']=addNav(assets['/index.html'],'/xuong-in/','<base href="/">');
+assets['/index.html']=addNav(assets['/index.html'],'/production/','<base href="/">');
 async function moduleAssets(folder,mode,dir=''){
  for(const entry of await readdir(new URL('modules/'+folder+'/'+dir,root),{withFileTypes:true})){
   const rel=dir+entry.name;

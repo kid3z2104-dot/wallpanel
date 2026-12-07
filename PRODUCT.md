@@ -32,3 +32,6 @@ Five workspaces share one camera/lighting/foreground scene. Six distinct archite
 ## Final Production
 
 Production implements separate AI grids, batch consent, deterministic request IDs, source/input/result checksums, recovery imports, canonical merge, source/imported layers and browser/native TIFF. Native QC binds complete output settings and profile digest. Raster Auto Layers uses a Designer handoff. See [Final Production](docs/final-production.md).
+
+## Current focused demo experience
+The primary routes `/` and `/xuong-in/` now serve a two-workspace wall demo: orthographic wall artwork and four-corner photographic camera mockup. No floor, AI/score/layer/grid tools on the primary screen. Max finished height remains 200 cm. `/production/` preserves previous engineering/print work and old projects; technical links are collapsed. See docs/wall-demo.md for pixel mapping, source handling and verification limits.

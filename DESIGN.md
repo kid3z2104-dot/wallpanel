@@ -27,3 +27,6 @@ Native-canvas and DOM harness checks verify behavior, geometry, masks and print 
 ## Final Production extension
 
 Keep the pinned obsidian/graphite/champagne Operate identity. A full-width task panel precedes existing tools: source/target dimensions, four-strip fit, redesign/layer actions and final TIFF stay visible. Details group design and grid controls. Processing rows/context never appear as physical print cuts. Missing source, stale QC and uncertain paid outcomes have explicit recovery states. Large masters route to native; downloading scripts never claims a TIFF already exists.
+
+## Focused demo surface
+Primary routes have two tabs: Mặt tường and Mockup camera. The orthographic/photo canvas dominates; a compact inspector contains only source, centimetre dimensions, explicit fit/crop and photo/mask/corner controls. Numeric corner editing and old engineering links are collapsed. No grading dashboard, AI prompt editor, layer editor or production grid in the demo. Preserve the obsidian/graphite/champagne identity, 44px controls and visible keyboard focus.

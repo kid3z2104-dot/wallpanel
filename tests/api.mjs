@@ -12,7 +12,7 @@ class Bucket{
 const env={BUCKET:new Bucket(),APP_ENCRYPTION_KEY:Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64')};
 const ctx={waitUntil(){throw Error('Unexpected fire-and-forget job');}};
 function request(path,{method='GET',body,headers={},user='owner-a'}={}){const h=new Headers(headers);if(user)h.set('oai-authenticated-user-id',user);if(method!=='GET')h.set('origin','https://wall.test');return worker.fetch(new Request('https://wall.test'+path,{method,headers:h,body}),env,ctx);}
-let r=await request('/xuong-in/');assert.equal(r.status,200);assert((await r.text()).includes('Bàn xử lý ảnh'));
+let r=await request('/production/');assert.equal(r.status,200);assert((await r.text()).includes('Bàn xử lý ảnh'));
 r=await request('/api/settings',{user:null});assert.equal(r.status,401);
 r=await request('/api/settings');assert.deepEqual(await r.json(),{magnific:false,adobe:false,gemini:false,adobeOAuthCheckedAt:null,encrypted:true});
 r=await request('/api/settings',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({magnificKey:'test-private-key'})});assert.equal(r.status,200);
